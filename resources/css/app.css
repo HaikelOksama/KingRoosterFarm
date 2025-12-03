@@ -61,6 +61,22 @@ select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
 
+table {
+    @apply border-collapse border border-gray-400 rounded-md
+}
+
+th {
+    @apply border border-gray-300 p-1  rounded
+}
+
+thead {
+    @apply bg-zinc-600
+}
+
+td {
+    @apply border border-gray-300  p-1  rounded
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */

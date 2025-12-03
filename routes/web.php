@@ -22,14 +22,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/password', Password::class)->name('user-password.edit');
     Route::get('settings/appearance', Appearance::class)->name('appearance.edit');
 
-    Route::get('settings/two-factor', TwoFactor::class)
-        ->middleware(
-            when(
-                Features::canManageTwoFactorAuthentication()
-                    && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
-                ['password.confirm'],
-                [],
-            ),
-        )
-        ->name('two-factor.show');
+    Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('catalog', \App\Livewire\Admin\Catalog\Index::class)->name('catalog');
+        Route::get('product', \App\Livewire\Admin\Product\Index::class)->name('product');
+        Route::get('user', \App\Livewire\Admin\User\Index::class)->name('user');
+    });
+
+    // Route::get('settings/two-factor', TwoFactor::class)
+    //     ->middleware(
+    //         when(
+    //             Features::canManageTwoFactorAuthentication()
+    //                 && Features::optionEnabled(Features::twoFactorAuthentication(), 'confirmPassword'),
+    //             ['password.confirm'],
+    //             [],
+    //         ),
+    //     )
+    //     ->name('two-factor.show');
 });
