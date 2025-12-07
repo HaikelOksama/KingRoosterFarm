@@ -20,13 +20,11 @@
 
                 <tbody>
                     @forelse ($this->orders as $o)
-                        @teleport('body')
                             <livewire:admin.order.edit 
                                 :order="$o" 
                                 wire:key="edit-order-modal-{{ $o->id }}"
                                 @success="$refresh"
                             />
-                        @endteleport
 
                         <tr wire:key="order-{{ $o->id }}">
                             <td>{{ $loop->iteration }}</td>

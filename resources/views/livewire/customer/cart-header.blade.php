@@ -36,6 +36,10 @@
                     <flux:button wire:navigate :href="route('checkout.index')" variant="primary" size="sm"
                         class="w-full my-4" icon="shopping-bag">Checkout</flux:button>
                 @endif
+            @else
+                <flux:menu.item>
+                    <flux:text>Masih belum ada item di keranjang anda</flux:text>
+                </flux:menu.item>
             @endif
         </flux:menu>
 

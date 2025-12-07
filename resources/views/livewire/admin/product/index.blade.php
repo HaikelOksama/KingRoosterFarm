@@ -18,9 +18,7 @@
                 </thead>
                 <tbody>
                     @forelse ($this->products as $p)
-                    @teleport('body')
                         <livewire:admin.product.edit @success="$refresh" :product="$p" wire:key="edit-{{ $p->id }}"/>
-                    @endteleport
                         <tr wire:key="product-{{ $p->id }}">
                             <td width="1%">{{ $loop->iteration }}</td>
                             <td>{{ $p->nama }}</td>

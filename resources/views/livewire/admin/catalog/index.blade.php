@@ -15,9 +15,7 @@
                 </thead>
                 <tbody>
                     @forelse ($this->catalogs as $c)
-                    @teleport('body')
-                        <livewire:admin.catalog.edit @success="$refresh" :catalog="$c"/>
-                    @endteleport
+                        <livewire:admin.catalog.edit @success="$refresh" :catalog="$c" />
                         <tr wire:key="catalog-{{ $c->id }}">
                             <td width="1%">{{ $loop->iteration }}</td>
                             <td>{{ $c->name }}</td>

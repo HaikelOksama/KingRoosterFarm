@@ -19,9 +19,7 @@
                 </thead>
                 <tbody>
                     @forelse ($this->users as $p)
-                    @teleport('body')
                         <livewire:admin.user.edit @success="$refresh" :user="$p" wire:key="edit-{{ $p->id }}"/>
-                    @endteleport
                         <tr wire:key="user-{{ $p->id }}">
                             <td width="1%">{{ $loop->iteration }}</td>
                             <td>{{ $p->username }}</td>
