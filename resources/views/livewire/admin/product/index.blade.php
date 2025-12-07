@@ -12,6 +12,7 @@
                         <th>Nama</th>
                         <th>Katalog</th>
                         <th>Gambar</th>
+                        <th>Harga</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -27,6 +28,7 @@
                             <td>
                                 <img src="{{ asset('storage/'.$p->image) }}" alt="" class="w-20 inline-block">
                             </td>
+                            <td>Rp. {{ number_format($p->harga)  }}</td>
                             <td>
                                 <flux:modal.trigger name="edit-product-{{ $p->id }}">
                                     <flux:button>Edit</flux:button>

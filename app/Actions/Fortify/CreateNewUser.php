@@ -2,6 +2,7 @@
 
 namespace App\Actions\Fortify;
 
+use App\Enum\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -31,11 +32,14 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $this->passwordRules(),
         ])->validate();
 
-        return User::create([
+        $user =  User::create([
             'name' => $input['name'],
             'username' => $input['username'],
             'email' => $input['email'],
             'password' => $input['password'],
         ]);
+        $user->assignRole(UserRole::CUSTOMER);
+
+        return $user;
     }
 }
