@@ -1,6 +1,7 @@
-<div class="flex aspect-square size-8 items-center justify-center rounded-md bg-accent-content text-accent-foreground">
+{{-- <div class="flex  size-8 items-center justify-center rounded-full text-accent-foreground">
     <x-app-logo-icon class="size-5 fill-current text-white dark:text-black" />
-</div>
+</div> --}}
 <div class="ms-1 grid flex-1 text-start text-sm">
-    <span class="mb-0.5 truncate leading-tight font-semibold">King Rooster Farm</span>
+    {{-- <img src="{{ asset('logo2.webp') }}" class=" fill-current w-40" alt=""> --}}
+    <span class="mb-0.5 truncate leading-tight font-semibold font-cinzel header-title text-[18px]">King Rooster Farm</span>
 </div>

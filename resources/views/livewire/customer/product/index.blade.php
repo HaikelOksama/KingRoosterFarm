@@ -10,10 +10,10 @@
         <section class="px-4 mb-8">
             <div class="flex gap-3 overflow-x-auto pb-2">
                 <button wire:click="$set('catalog', '')"
-                    class="px-4 py-2 {{ $catalog == '' ? 'bg-green-500 text-white' : '' }}  rounded-xl whitespace-nowrap hover:bg-green-500 transition">Semua</button>
+                    class="px-4 py-2 {{ $catalog == '' ? 'bg-accent text-white' : '' }}  rounded-xl whitespace-nowrap hover:bg-accent transition">Semua</button>
                 @foreach ($catalogs as $c)
                     <button wire:click="$set('catalog', '{{ $c->name }}')"
-                        class="px-4 {{ $catalog == $c->name ? 'bg-green-500 text-white' : 'bg-white hover:bg-gray-100' }} py-2  border rounded-xl whitespace-nowrap  transition">{{ Str::ucfirst($c->name) }}</button>
+                        class="px-4 {{ $catalog == $c->name ? 'bg-accent text-white' : 'bg-white hover:bg-gray-100' }} py-2  border rounded-xl whitespace-nowrap  transition">{{ Str::ucfirst($c->name) }}</button>
                 @endforeach
             </div>
         </section>

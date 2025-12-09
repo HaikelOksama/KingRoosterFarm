@@ -19,13 +19,12 @@
 
     {{-- HEADER --}}
     <div class="flex items-center gap-6 border-b pb-6 mb-5">
-        <img src="/your-logo.png" class="w-20 h-20 object-contain" alt="Company Logo">
+        <img src="{{ asset('logo.webp') }}" class="w-20 h-20 object-contain" alt="Company Logo">
 
         <div>
             <h1 class="text-2xl font-bold">King Rooster Farm</h1>
-            <p class="text-sm text-gray-600">Jl. Mawar No. 123, Bangkinang</p>
-            <p class="text-sm text-gray-600">Phone: 0812-3456-7890</p>
-            <p class="text-sm text-gray-600">Email: company@mail.com</p>
+            <p class="text-sm text-gray-600">Pekanbaru</p>
+            <p class="text-sm text-gray-600">HP: 081372352743</p>
         </div>
     </div>
 

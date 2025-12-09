@@ -1,19 +1,29 @@
 <div>
-    <main class="w-full py-10 bg-gray-50">
+    <main class="w-full py-10 ">
         <!-- Hero Section -->
-        <section class="relative w-full rounded-2xl overflow-hidden mb-12">
-            <div class="absolute inset-0 bg-black/40"></div>
-            <img src="https://images.stockcake.com/public/b/4/a/b4a23bc4-6168-4f63-9e29-29351f3468fe_large/rustic-farm-life-stockcake.jpg"
-                class="w-full h-[340px] object-cover" />
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-6">
-                <h1 class="text-4xl font-bold drop-shadow">King Rooster Farm</h1>
-                <p class="mt-2 text-lg opacity-90">Lorem Ipsum
-                    "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit..."</p>
-                <button
-                    class="mt-5 px-6 py-3 bg-yellow-400 text-gray-900 font-semibold rounded-xl shadow-lg hover:bg-yellow-300 transition">Shop
-                    Now</button>
+        <div class="w-full mb-10 bg-[#e7e1d5] border-b border-[#e5dcc7]">
+            <div class="max-w-7xl mx-auto px-6 py-6 flex items-center gap-6">
+
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <img src="{{ asset('logo2.webp') }}" alt="King Rooster Farm" class="w-100 h-auto">
+                </div>
+
+                <!-- Text -->
+                <div class="flex flex-col text-right w-full">
+                    <h1 class="header-title text-4xl font-bold text-[#2a2a2a] leading-tight">
+                        Peternakan Ayam Bangkok
+                    </h1>
+                    <h2 class="header-title text-2xl text-[#3a3a3a]">
+                        Import dan Lokal
+                    </h2>
+                    <flux:spacer></flux:spacer>
+                    <h3  class="header-title text-lg text-[#3a3a3a]">Since 2010</h3>
+                </div>
+
             </div>
-        </section>
+        </div>
+
 
         <!-- Catalog Section -->
         <section class="mb-10 px-4">
@@ -22,7 +32,7 @@
                 @foreach ($catalogs as $c)
                     <a href="{{ route('products', ['catalog' => $c->name]) }}" wire:navigate
                         class="bg-white shadow rounded-xl p-4 hover:shadow-lg transition cursor-pointer">
-                        <flux:icon.shopping-basket class="w-full h-28 bg-cover bg-center rounded-lg text-green-800">
+                        <flux:icon.shopping-basket class="w-full h-20 bg-cover bg-center rounded-lg text-accent">
                         </flux:icon.shopping-basket>
                         <p class="mt-3 font-semibold text-gray-700 text-center">{{ Str::ucfirst($c->name) }}</p>
                     </a>
@@ -40,7 +50,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 @foreach ($products as $p)
                     <div class="bg-white rounded-2xl shadow hover:shadow-xl transition p-4">
-                        <div class="w-full h-70 bg-cover bg-center rounded-xl"
+                        <div class="w-full h-80 bg-cover bg-center rounded-xl"
                             style="background-image: url('{{ asset('storage/' . $p->image) }}');">
                         </div>
                         <h3 class="mt-3 text-lg font-semibold text-gray-800">{{ $p->nama }}</h3>

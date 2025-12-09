@@ -65,12 +65,12 @@
                                 </p>
 
                                 <ul class="mt-2 ml-4 list-disc text-gray-800">
-                                    <li><strong>BANK:</strong> BCA</li>
-                                    <li><strong>No Rekening:</strong> 1234567890</li>
-                                    <li><strong>Atas Nama:</strong> PT. Contoh Perdagangan</li>
+                                    <li><strong>BANK:</strong> BRI</li>
+                                    <li><strong>No Rekening:</strong> 540801027667573</li>
+                                    <li><strong>Atas Nama:</strong> Rinaldi.n</li>
                                 </ul>
 
-                                <p class="mt-3">Setelah transfer,  mohon kirimkan screenshot bukti pembayaran ke admin kami ke nomor : 0812-3456-7890</p>
+                                <p class="mt-3 font-extrabold text-lg text-blue-700">Setelah transfer,  mohon kirimkan screenshot bukti pembayaran ke admin kami ke nomor : 081372352743</p>
                             @break
 
                             @case(\App\Enum\PaymentMethod::DANA)
@@ -83,7 +83,7 @@
                                     <li><strong>Nama:</strong> King Rooster Farm</li>
                                 </ul>
 
-                                <p class="mt-3">Setelah pembayaran, mohon kirimkan screenshot bukti pembayaran ke admin kami ke nomor : 0812-3456-7890</p>
+                                <p class="mt-3">Setelah pembayaran, mohon kirimkan screenshot bukti pembayaran ke admin kami ke nomor : 081372352743</p>
                             @break
 
                             @case(\App\Enum\PaymentMethod::COD)

@@ -57,7 +57,7 @@
                             </a>
 
                             <a href="{{ route('checkout.invoice', $order) }}"
-                                class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl transition">
+                                class="px-4 py-2 bg-green-600 hover:bg-accent text-white rounded-xl transition">
                                 Cetak
                             </a>
                         </div>

@@ -96,7 +96,7 @@
                     </div>
 
                     <button wire:click="placeOrder"
-                        class="w-full py-3 bg-green-600 text-white rounded-xl hover:bg-green-500 transition shadow">
+                        class="w-full py-3 bg-green-600 text-white rounded-xl hover:bg-accent transition shadow">
                         Buat Pesanan
                     </button>
                 </div>

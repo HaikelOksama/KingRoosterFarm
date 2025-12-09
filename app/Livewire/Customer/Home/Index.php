@@ -14,7 +14,7 @@ class Index extends BaseCustomer
 
     public function mount() {
         $this->catalogs = Catalog::all();
-        $this->products = Product::with('catalog')->latest()->limit(3)->get();
+        $this->products = Product::with('catalog')->latest()->limit(6)->get();
     }
 
     public function render()
