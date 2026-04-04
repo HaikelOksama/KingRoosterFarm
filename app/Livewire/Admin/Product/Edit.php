@@ -35,12 +35,16 @@ class Edit extends Component
     #[Validate('required|exists:catalogs,id')]
     public $catalog;
 
+    #[Validate('required|numeric|min:0')]
+    public $stock;
+
     public function mount() {
         $this->nama = $this->product->nama;
         $this->existingImage = $this->product->image;
         $this->deskripsi = $this->product->deskripsi;
         $this->harga = $this->product->harga;
         $this->catalog = $this->product->catalog->id;
+        $this->stock = $this->product->stock;
     }
 
     public function render()
@@ -70,7 +74,9 @@ class Edit extends Component
             'nama' => $this->nama,
             'deskripsi' => $this->deskripsi,
             'harga' => $this->harga,
-            'image' => $image
+            'image' => $image,
+            'catalog_id' => $this->catalog,
+            'stock' => $this->stock,
         ]);
         $this->reset('gambar');
         $this->existingImage = $image;

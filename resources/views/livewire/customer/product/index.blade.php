@@ -22,7 +22,15 @@
         <section class="px-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 @foreach ($this->products as $p)
-                    <div class="bg-white rounded-2xl shadow hover:shadow-xl transition p-4">
+                    <div wire:key="product-{{ $p->id }}" class="bg-white rounded-2xl shadow hover:shadow-xl transition p-4 relative">
+                        @if ($p->stock <= 0)
+                            <div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-2xl">
+                                <span class="bg-amber-600 text-white px-4 py-2 rounded-lg font-bold uppercase tracking-wider shadow-lg transform -rotate-12 border-2 border-white">
+                                    Stok Kosong
+                                </span>
+                            </div>
+                        @endif
+
                         <div class="w-full h-60 bg-cover bg-center rounded-xl"
                             style="background-image: url('{{ asset('storage/' . $p->image) }}');"></div>
                         <h3 class="mt-3 text-lg font-semibold text-gray-800">{{ $p->nama }}</h3>

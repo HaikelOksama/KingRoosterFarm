@@ -31,6 +31,12 @@ class Create extends Component
     #[Validate('required|exists:catalogs,id')]
     public $catalog;
 
+    #[Validate('required|numeric|min:0')]
+    public $stock;
+
+    public function mount() {
+        $this->stock = 0;
+    }
 
     public function render()
     {
@@ -55,9 +61,10 @@ class Create extends Component
             'deskripsi' => $this->deskripsi,
             'harga' => $this->harga,
             'image' => $image,
-            'catalog_id' => $this->catalog
+            'catalog_id' => $this->catalog,
+            'stock' => $this->stock,
         ]);
-        $this->reset('nama', 'deskripsi', 'harga', 'gambar', 'catalog');
+        $this->reset('nama', 'deskripsi', 'harga', 'gambar', 'catalog', 'stock');
         $this->toastSuccess("Produk Berhasi Ditambahkan");
     }
 }

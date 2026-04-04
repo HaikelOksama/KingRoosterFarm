@@ -13,10 +13,12 @@ class Product extends Component
 
     public CartProduct $cp;
     public $qty;
+    public $stock;
 
     public function mount()
     {
         $this->qty = $this->cp->qty;
+        $this->stock = $this->cp->product->stock;
     }
 
     public function updatedQty($value)

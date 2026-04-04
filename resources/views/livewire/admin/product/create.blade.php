@@ -13,6 +13,7 @@
                 @endforeach
             </flux:select>
             <flux:input label="Harga" type="number" wire:model="harga"></flux:input>
+            <flux:input label="Stok" type="number" wire:model="stock"></flux:input>
             <flux:input accept="image/*" type="file" wire:model="gambar" label="Gambar Produk (*jpg, *png)"></flux:input>
             <flux:button wire:click="save" variant="primary">Simpan</flux:button>
         </div>

@@ -48,16 +48,23 @@
             <div class="mt-4">
                 <flux:select label="Status Pesanan" wire:model="status">
                     @foreach (\App\Enum\CheckoutStatus::cases() as $s)
-                        <flux:select.option value="{{ $s->value }}">
-                            {{ $s->label() }}
-                        </flux:select.option>
+                        @if ($s != \App\Enum\CheckoutStatus::CANCELLED)
+                            <flux:select.option value="{{ $s->value }}">
+                                {{ $s->label() }}
+                            </flux:select.option>
+                        @endif
                     @endforeach
                 </flux:select>
             </div>
-
+            @if($order->status != \App\Enum\CheckoutStatus::CANCELLED)
             <flux:button variant="primary" wire:click="update" @success.window="$dispatch('close')" class="mt-4">
                 Simpan Perubahan
             </flux:button>
+            @else
+            <flux:button variant="primary" color="red" class="mt-4">
+                Pesanan sudah dibatalkan
+            </flux:button>
+            @endif
         </div>
     </flux:modal>
 

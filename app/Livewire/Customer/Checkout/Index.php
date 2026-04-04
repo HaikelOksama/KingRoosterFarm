@@ -98,28 +98,40 @@ class Index extends BaseCustomer
     {
         $this->validate();
         $transformAddress = "{$this->kota}, {$this->kecamatan}, {$this->kelurahan} {$this->kode_pos}, {$this->alamat}, No Hp: {$this->hp}";
-        $c = DB::transaction(function () use ($transformAddress) {
-            $checkout = Checkout::create([
-                'user_id' => Auth::id(),
-                'invoice_no' => $this->generateInvoice(),
-                'payment_method' => PaymentMethod::from($this->payment_method),
-                'delivery_method' => DeliveryMethod::from($this->delivery_method),
-                'address' => $transformAddress,
-                'status' => CheckoutStatus::ORDERED
-            ]);
-            foreach ($this->cart->cartProduct as $p) {
-                $checkout->items()->create([
-                    'product_id' => $p->product_id,
-                    'nama' => $p->product->nama,
-                    'catalog' => $p->product->catalog->name,
-                    'qty' => $p->qty,
-                    'harga' => $p->product->harga,
-                    'subtotal' => $p->product->harga * $p->qty
+        try {
+            $c = DB::transaction(function () use ($transformAddress) {
+                $checkout = Checkout::create([
+                    'user_id' => Auth::id(),
+                    'invoice_no' => $this->generateInvoice(),
+                    'payment_method' => PaymentMethod::from($this->payment_method),
+                    'delivery_method' => DeliveryMethod::from($this->delivery_method),
+                    'address' => $transformAddress,
+                    'status' => CheckoutStatus::ORDERED
                 ]);
-            }
-            $this->cart->cartProduct()->delete();
-            return $checkout;
-        });
+                foreach ($this->cart->cartProduct as $p) {
+                    if ($p->qty > $p->product->stock) {
+                        throw new \Exception("Stok produk '{$p->product->nama}' tidak mencukupi. Sisa stok: {$p->product->stock}");
+                    }
+
+                    $p->product->decrement('stock', $p->qty);
+
+                    $checkout->items()->create([
+                        'product_id' => $p->product_id,
+                        'nama' => $p->product->nama,
+                        'catalog' => $p->product->catalog->name,
+                        'qty' => $p->qty,
+                        'harga' => $p->product->harga,
+                        'subtotal' => $p->product->harga * $p->qty
+                    ]);
+                }
+                $this->cart->cartProduct()->delete();
+                return $checkout;
+            });
+        } catch (\Exception $e) {
+            $this->toastError($e->getMessage());
+            return;
+        }
+
         sleep(1); // ensure transaction complete
         return $this->redirect(route('checkout.show', $c), true);
     }

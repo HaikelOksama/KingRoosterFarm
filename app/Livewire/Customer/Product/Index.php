@@ -31,7 +31,10 @@ class Index extends BaseCustomer
             $q->whereHas('catalog', callback: function($q) {
                 $q->where('name', $this->catalog);
             });
-        })->latest()->paginate(20);
+        })
+        ->orderByRaw('stock = 0 asc')
+        ->latest()
+        ->paginate(20);
     }
 
 }

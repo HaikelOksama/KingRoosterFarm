@@ -25,6 +25,10 @@ class Show extends BaseCustomer
     }
 
     public function addToCart() {
+        if($this->product->stock <= 0) {
+            $this->toastError("Stok Kosong");
+            return;
+        }
         $this->validate();
         CartService::addToCart($this->product, $this->qty);
         $this->toastSuccess("{$this->product->nama} Berhasil Ditambahkan Ke Keranjang");

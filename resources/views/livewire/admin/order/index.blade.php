@@ -53,8 +53,13 @@
 
                             <td class="space-x-2">
                                 <flux:modal.trigger name="edit-order-{{ $o->id }}">
-                                    <flux:button variant="primary" color="yellow">Edit</flux:button>
+                                    <flux:button variant="primary" size="sm" color="yellow">Edit</flux:button>
                                 </flux:modal.trigger>
+                                <flux:button variant="primary" size="sm" color="red" 
+                                wire:confirm="Anda yakin ingin membatalkan pesanan ini? Stok semua barang akan dikembalikan dan aksi ini tidak dapat dibatalkan"
+                                wire:click="cancelOrder({{ $o->id }})"
+                                :disabled="$o->status === \App\Enum\CheckoutStatus::CANCELLED"
+                                >Batalkan</flux:button>
                             </td>
                         </tr>
                     @empty

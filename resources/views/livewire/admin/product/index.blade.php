@@ -13,6 +13,7 @@
                         <th>Katalog</th>
                         <th>Gambar</th>
                         <th>Harga</th>
+                        <th>Stok</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -27,6 +28,10 @@
                                 <img src="{{ asset('storage/'.$p->image) }}" alt="" class="w-20 inline-block">
                             </td>
                             <td>Rp. {{ number_format($p->harga)  }}</td>
+                            <td @class([
+                                'text-green-500' => $p->stock > 0,
+                                'text-red-500' => $p->stock <= 0,
+                            ])>{{ $p->stock }}</td>
                             <td>
                                 <flux:modal.trigger name="edit-product-{{ $p->id }}">
                                     <flux:button>Edit</flux:button>
