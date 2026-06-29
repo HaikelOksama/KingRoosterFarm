@@ -24,7 +24,7 @@
                 @foreach ($this->products as $p)
                     <div wire:key="product-{{ $p->id }}" class="bg-white rounded-2xl shadow hover:shadow-xl transition p-4 relative">
                         @if ($p->stock <= 0)
-                            <div class="absolute inset-0 bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-2xl">
+                            <div class="absolute  bg-white/60 backdrop-blur-[1px] z-10 flex items-center justify-center rounded-2xl">
                                 <span class="bg-amber-600 text-white px-4 py-2 rounded-lg font-bold uppercase tracking-wider shadow-lg transform -rotate-12 border-2 border-white">
                                     Stok Kosong
                                 </span>
