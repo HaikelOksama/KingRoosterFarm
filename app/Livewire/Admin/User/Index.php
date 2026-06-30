@@ -23,4 +23,9 @@ class Index extends Component
     public function refreshUsers() {
         unset($this->users);
     }
+
+    public function delete($id) {
+        User::findOrFail($id)->delete();
+        unset($this->users);
+    }
 }
